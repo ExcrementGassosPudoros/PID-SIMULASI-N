@@ -1,0 +1,483 @@
+:root {
+    --dmg-shell: #c8cbd0;
+    --dmg-bezel: #707070;
+    --dmg-lcd-bg: #8ba10f;
+    --dmg-lcd-dark: #0f380f;
+    --dmg-lcd-med: #306230;
+    --dmg-lcd-light: #8bac0f;
+    --dmg-red: #8b0000;
+    --dmg-blue: #302058;
+    --dmg-grey-btn: #2c2c2c;
+    --dmg-dpad: #1a1a1a;
+    --pixel-font: 'Press Start 2P', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    image-rendering: pixelated;
+}
+
+body {
+    background: #1a1a1a;
+    background-image: radial-gradient(#333 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: var(--pixel-font);
+    overflow: hidden;
+}
+
+.gb-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gb-body {
+    background: var(--dmg-shell);
+    width: 420px;
+    height: 700px;
+    border-radius: 10px 10px 100px 10px;
+    box-shadow:
+        inset 5px 5px 10px rgba(255, 255, 255, 0.4),
+        inset -5px -5px 10px rgba(0, 0, 0, 0.2),
+        15px 15px 50px rgba(0, 0, 0, 0.8);
+    position: relative;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Texture overlay for rugged plastic */
+.gb-body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3 baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+    opacity: 0.05;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.gb-screen-area {
+    background: var(--dmg-bezel);
+    padding: 30px 40px;
+    border-radius: 8px 8px 40px 8px;
+    border-bottom: 20px solid #555;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.gb-lcd {
+    background: var(--dmg-lcd-bg);
+    width: 100%;
+    height: 240px;
+    border: 5px solid #222;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* LCD Scanlines & Grid */
+.gb-lcd::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.gb-status-bar {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: var(--dmg-lcd-dark);
+    z-index: 11;
+}
+
+.bezel-label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.power-dot {
+    width: 8px;
+    height: 8px;
+    background: #444;
+    border-radius: 50%;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.power-dot.on {
+    background: #ff0000;
+    box-shadow: 0 0 5px #ff0000;
+}
+
+.dot-text {
+    color: #fff;
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+.gb-brand {
+    color: var(--dmg-blue);
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: right;
+    font-weight: 900;
+    letter-spacing: 0px;
+}
+
+.gb-brand span {
+    font-size: 18px;
+}
+
+.gb-controls-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+/* D-PAD Styled as Controller */
+.gb-dpad-container {
+    padding-left: 20px;
+    text-align: center;
+}
+
+.gb-dpad {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    background: transparent;
+}
+
+.dpad-btn {
+    position: absolute;
+    background: var(--dmg-dpad);
+    border: none;
+    cursor: pointer;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.dpad-btn:active {
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.up {
+    top: 0;
+    left: 30px;
+    width: 30px;
+    height: 40px;
+    border-radius: 3px 3px 0 0;
+}
+
+.down {
+    bottom: 0;
+    left: 30px;
+    width: 30px;
+    height: 40px;
+    border-radius: 0 0 3px 3px;
+}
+
+.left {
+    top: 30px;
+    left: 0;
+    width: 40px;
+    height: 30px;
+    border-radius: 3px 0 0 3px;
+}
+
+.right {
+    top: 30px;
+    right: 0;
+    width: 40px;
+    height: 30px;
+    border-radius: 0 3px 3px 0;
+}
+
+.dpad-center {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 30px;
+    height: 30px;
+    background: var(--dmg-dpad);
+}
+
+.control-label {
+    margin-top: 10px;
+    font-size: 8px;
+    color: var(--dmg-blue);
+}
+
+/* A/B Buttons */
+.gb-buttons-container {
+    transform: rotate(-25deg);
+    background: rgba(0, 0, 0, 0.05);
+    padding: 15px;
+    border-radius: 40px;
+}
+
+.gb-btn-group {
+    display: flex;
+    gap: 20px;
+}
+
+.gb-btn.round {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--dmg-red);
+    color: var(--dmg-shell);
+    border: none;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(25deg);
+}
+
+.gb-btn.round:active {
+    transform: rotate(25deg) translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.button-labels {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    font-size: 8px;
+    color: var(--dmg-blue);
+    transform: rotate(25deg);
+}
+
+/* Select/Start Buttons */
+.gb-bottom-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.opt-btn-group {
+    display: flex;
+    gap: 20px;
+}
+
+.gb-btn.rubber {
+    width: 60px;
+    height: 15px;
+    background: #999;
+    border: none;
+    border-radius: 10px;
+    transform: rotate(-25deg);
+    font-size: 8px;
+    color: var(--dmg-blue);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.gb-speaker {
+    display: flex;
+    gap: 8px;
+    transform: rotate(-25deg);
+    margin-left: 150px;
+}
+
+.gb-speaker .slot {
+    width: 8px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Configuration Menu Overlay */
+.gb-menu-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--dmg-lcd-bg);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 10px 10px 100px 10px;
+}
+
+.gb-menu-overlay.hidden {
+    display: none;
+}
+
+.menu-content {
+    background: var(--dmg-lcd-light);
+    border: 4px solid var(--dmg-lcd-dark);
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.menu-title {
+    font-size: 14px;
+    color: var(--dmg-lcd-dark);
+    text-align: center;
+    border-bottom: 2px solid var(--dmg-lcd-dark);
+    padding-bottom: 5px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.menu-section h3 {
+    font-size: 8px;
+    color: var(--dmg-lcd-med);
+    margin-bottom: 5px;
+    text-decoration: underline;
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.input-row span {
+    font-size: 8px;
+    color: var(--dmg-lcd-dark);
+}
+
+.input-row input {
+    width: 45px;
+    background: var(--dmg-lcd-bg);
+    border: 1px solid var(--dmg-lcd-dark);
+    color: var(--dmg-lcd-dark);
+    font-family: var(--pixel-font);
+    font-size: 7px;
+    padding: 2px;
+}
+
+.menu-footer {
+    margin-top: auto;
+    font-size: 6px;
+    text-align: center;
+    color: var(--dmg-lcd-dark);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.gb-params-overlay {
+    position: absolute;
+    bottom: 50px;
+    left: 40px;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.param-row {
+    font-size: 9px;
+    color: var(--dmg-blue);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 2px;
+}
+
+.param-row span:last-child {
+    font-weight: bold;
+}
+
+.gb-info-panel {
+    margin-top: 20px;
+    background: #444;
+    color: #0f0;
+    padding: 10px;
+    width: 420px;
+    font-size: 8px;
+    text-align: center;
+    border: 2px solid #222;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+#p5-canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+}
+
+.charts-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+svg#pid-chart {
+    width: 100%;
+    height: 100%;
+}
+
+.grid line {
+    stroke: var(--dmg-lcd-med);
+    stroke-opacity: 0.2;
+}
+
+.domain,
+.tick line {
+    stroke: var(--dmg-lcd-dark);
+}
+
+text {
+    fill: var(--dmg-lcd-dark) !important;
+}

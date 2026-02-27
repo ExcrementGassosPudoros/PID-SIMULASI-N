@@ -1,0 +1,15 @@
+# Exclude Antigravity files
+.gemini/
+.agent/
+.agents/
+brain/
+tmp/
+*.log
+
+# Workspace files
+.vscode/
+
+# Browser / OS files
+.DS_Store
+Thumbs.db
+node_modules/

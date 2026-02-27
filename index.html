@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GB PID Thermal Simulator</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+</head>
+
+<body>
+    <div class="gb-wrapper">
+        <div class="gb-body">
+            <!-- Screen Section -->
+            <div class="gb-screen-area">
+                <div class="gb-screen-bezel">
+                    <div class="gb-lcd">
+                        <div id="p5-canvas-container"></div>
+                        <div class="charts-overlay">
+                            <svg id="pid-chart"></svg>
+                        </div>
+                        <div class="gb-status-bar">
+                            <span id="status-mode">AUTO</span>
+                            <span id="status-run">RUNNING</span>
+                        </div>
+                    </div>
+                    <div class="bezel-label">
+                        <span class="dot power-dot"></span>
+                        <span class="dot-text">POWER</span>
+                    </div>
+                </div>
+                <h1 class="gb-brand">Nintendo <span>GAME BOY</span><sub>TM</sub></h1>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="gb-controls-area">
+                <div class="gb-dpad-container">
+                    <div class="gb-dpad">
+                        <button class="dpad-btn up" id="dpad-up"></button>
+                        <button class="dpad-btn down" id="dpad-down"></button>
+                        <button class="dpad-btn left" id="dpad-left"></button>
+                        <button class="dpad-btn right" id="dpad-right"></button>
+                        <div class="dpad-center"></div>
+                    </div>
+                    <div class="control-label">SETPOINT</div>
+                </div>
+
+                <div class="gb-buttons-container">
+                    <div class="gb-btn-group">
+                        <button id="btn-b" class="gb-btn round">B</button>
+                        <button id="btn-a" class="gb-btn round">A</button>
+                    </div>
+                    <div class="button-labels">
+                        <span>MODE</span>
+                        <span>START</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="gb-bottom-area">
+                <div class="gb-options">
+                    <div class="opt-btn-group">
+                        <button id="btn-select" class="gb-btn rubber">SELECT</button>
+                        <button id="btn-start" class="gb-btn rubber">START</button>
+                    </div>
+                </div>
+                <div class="gb-speaker">
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                    <div class="slot"></div>
+                </div>
+            </div>
+
+            <!-- Configuration Menu Overlay -->
+            <div id="config-menu" class="gb-menu-overlay hidden">
+                <div class="menu-content">
+                    <h2 class="menu-title">PROPERTIES</h2>
+                    <div class="menu-grid">
+                        <div class="menu-section">
+                            <h3>PID PARAMS</h3>
+                            <div class="input-row"><span>Kp</span><input type="number" id="cfg-kp" value="200"></div>
+                            <div class="input-row"><span>Ti</span><input type="number" id="cfg-ti" value="10"></div>
+                            <div class="input-row"><span>Td</span><input type="number" id="cfg-td" value="50"></div>
+                            <div class="input-row"><span>α(N)</span><input type="number" id="cfg-alpha" value="10">
+                            </div>
+                        </div>
+                        <div class="menu-section">
+                            <h3>WEIGHTING</h3>
+                            <div class="input-row"><span>b</span><input type="number" id="cfg-b" value="1.0" step="0.1">
+                            </div>
+                            <div class="input-row"><span>c</span><input type="number" id="cfg-c" value="0.0" step="0.1">
+                            </div>
+                        </div>
+                        <div class="menu-section">
+                            <h3>LIMITS</h3>
+                            <div class="input-row"><span>Max%</span><input type="number" id="cfg-max" value="100"></div>
+                            <div class="input-row"><span>Min%</span><input type="number" id="cfg-min" value="0"></div>
+                        </div>
+                        <div class="menu-section">
+                            <h3>PROCESS</h3>
+                            <div class="input-row"><span>Gain</span><input type="number" id="cfg-pgain" value="5.8">
+                            </div>
+                            <div class="input-row"><span>Tau</span><input type="number" id="cfg-ptau" value="5.0"></div>
+                        </div>
+                    </div>
+                    <div class="menu-footer">
+                        <button id="menu-save" class="menu-btn save">SAVE & EXIT</button>
+                        <button id="menu-cancel" class="menu-btn cancel">BACK</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gb-params-overlay">
+                <div class="param-row"><span>SP</span> <span id="sp-val">50</span>°C</div>
+                <div class="param-row"><span>PV</span> <span id="pv-val">20</span>°C</div>
+            </div>
+        </div>
+
+        <div class="gb-info-panel">
+            <div id="explanation-text">PID DMG-01 SIMULATOR - READY</div>
+        </div>
+    </div>
+
+    <div class="watermark">Marca ExcrementGassosPudoros</div>
+    </div>
+
+    <script src="src/main.js"></script>
+    <script src="src/viz.js"></script>
+    <script src="src/art.js"></script>
+</body>
+
+</html>
